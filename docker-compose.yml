@@ -1,0 +1,46 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    ports: ["3000:8080"]
+    volumes: ["openwebui_data:/app/backend/data"]
+    restart: unless-stopped
+    networks: [localnet]
+    dns: [10.0.0.1, 192.168.1.1]
+    dns_opt: ["ndots:0"]
+
+  ocr-ru:
+    build: { context: ./paddle_ocr }
+    container_name: ocr-ru
+    environment:
+      MODEL_ID: paddleocr-ru
+      OPENWEBUI_INTERNAL_URL: http://open-webui:8080
+      OCR_LANG: ru
+    ports: ["8001:8001"]
+    restart: unless-stopped
+    networks: [localnet]
+    dns: [10.0.0.1, 192.168.1.1]
+    dns_opt: ["ndots:0"]
+    volumes: ["paddleocr_cache:/root/.paddleocr"]
+
+  ocr-en:
+    build: { context: ./paddle_ocr }
+    container_name: ocr-en
+    environment:
+      MODEL_ID: paddleocr-en
+      OPENWEBUI_INTERNAL_URL: http://open-webui:8080
+      OCR_LANG: en
+    ports: ["8002:8001"]   # наружу 8002, внутри всё равно 8001
+    restart: unless-stopped
+    networks: [localnet]
+    dns: [10.0.0.1, 192.168.1.1]
+    dns_opt: ["ndots:0"]
+    volumes: ["paddleocr_cache:/root/.paddleocr"]
+
+volumes:
+  openwebui_data:
+  paddleocr_cache:
+
+networks:
+  localnet:
+    driver: bridge

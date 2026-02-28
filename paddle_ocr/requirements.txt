@@ -1,0 +1,12 @@
+fastapi==0.115.5
+uvicorn==0.30.6
+pydantic==2.9.2
+python-multipart==0.0.12
+requests==2.32.3
+pillow==10.4.0
+
+numpy==1.26.4
+opencv-python-headless==4.8.1.78
+
+paddlepaddle==2.6.2
+paddleocr==2.7.3
